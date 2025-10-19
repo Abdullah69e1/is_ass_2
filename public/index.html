@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Web Text Encryption Tool</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Web Text Encryption Tool</h1>
+
+      <label for="inputText">Plain text</label>
+      <textarea id="inputText" rows="6" placeholder="Enter text to encrypt"></textarea>
+
+      <label for="algorithm">Algorithm</label>
+      <select id="algorithm">
+        <option value="">-- select --</option>
+        <option value="caesar">Caesar Cipher</option>
+        <option value="aes">AES (password)</option>
+        <option value="base64">Base64</option>
+        <option value="sha256">SHA-256 (hash)</option>
+      </select>
+
+      <div id="params">
+        <div id="caesarParams" class="param-row hidden">
+          <label for="shift">Shift (integer)</label>
+          <input id="shift" type="number" value="3" />
+        </div>
+        <div id="keyParams" class="param-row hidden">
+          <label for="key">Key / Password</label>
+          <input id="key" type="text" />
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="encryptBtn">Encrypt</button>
+        <button id="decryptBtn">Decrypt</button>
+        <button id="copyBtn">Copy</button>
+      </div>
+
+      <label for="outputText">Output</label>
+      <textarea id="outputText" rows="6" readonly placeholder="Ciphertext / Plaintext"></textarea>
+
+      <div id="message" class="message"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
